@@ -1,0 +1,79 @@
+{
+  "name": "@cutticat/payload-field-timezone",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "1.0.0",
+  "description": "Payload text field with the time zone picker of date fields, on its own",
+  "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://gitflic.ru/project/cutticat-npm/payload-field-timezone"
+  },
+  "homepage": "https://cutticat.com",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "field",
+    "timezone",
+    "time-zone",
+    "cutticat"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./lib/*"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:fix:unsafe": "biome check --write --unsafe .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "build": "tsc -p ./tsconfig.build.json && tsdown",
+    "test": "tsc && node --test \"./tests/**/*.test.ts\"",
+    "test:watch": "node --test --watch \"./tests/**/*.test.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage \"./tests/**/*.test.ts\"",
+    "prepack": "md-url-map pack",
+    "postpack": "md-url-map restore"
+  },
+  "dependencies": {
+    "@cutticat/objects": "^4.2.0",
+    "@cutticat/types": "^2.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@cutticat/md-url-map": "^2.1.0",
+    "@payloadcms/ui": "3.93.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "payload": "3.93.0",
+    "react": "19.3.1",
+    "tsdown": "0.23.7",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@payloadcms/ui": ">=3.80.0 <4.0.0",
+    "payload": ">=3.80.0 <4.0.0",
+    "react": ">=19.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/field/index.d.ts",
+      "import": "./dist/field/index.js",
+      "default": "./dist/field/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js",
+      "default": "./dist/client/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "license": "MIT"
+}
