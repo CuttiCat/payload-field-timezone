@@ -22,7 +22,7 @@ Package scripts:
 
 | Script | What it runs |
 | --- | --- |
-| `lint` | Biome on the git root |
+| `lint` | Biome on the git root: style, formatting and import order |
 | `lint:md` | markdownlint on workspace and package markdown |
 | `build` | `build` in packages that have it (the field) |
 | `test` | `test` in packages that have it (the field) |
